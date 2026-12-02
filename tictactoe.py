@@ -9,7 +9,7 @@ is_crosses_turn = True # перший хід хрестиків
 is_game_over = False
 
 def update_turn_label():
-    turn_label.config("{'X' if is_crosses_turn else 'O'}")
+    turn_label.configure(text=f"Зараз ходить: {'X' if is_crosses_turn else 'O'}")
 #messagebox.showinfo('Діалогове вікно', 'Привіт!')
 
 def on_button_click(event):
@@ -98,7 +98,7 @@ for row_index in range(3):
         button.column_index = column_index
         row.append(button)
     buttons.append(row)
-turn_label = Label(root, text='Зараз ходить: X', font=('Arial', 14), bg='#fac166')
+turn_label = Label(root, font=('Arial', 14), bg='#fac166')
 turn_label.grid(row=3, columnspan=3, pady=10)
 
 update_turn_label()
