@@ -115,5 +115,9 @@ for row_index in range(3):
         row.append(button)
     buttons.append(row)
 
+turn_label = Label(root, font=('Arial', 14), bg='#fac166')
+turn_label.grid(row=3, columnspan=3, pady=10)
+
+update_score_label()
 
 root.mainloop()
