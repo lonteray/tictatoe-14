@@ -103,4 +103,19 @@ turn_label.grid(row=3, columnspan=3, pady=10)
 
 update_turn_label()
 
+def show_rules():
+    messagebox.showinfo('Правила', 'Гравці по черзі ставлять X та O на поле 3x3.\nПеремагає той, хто першим вибудує 3 свої фігури в ряд.')
+ 
+def show_about():
+    messagebox.showinfo('Про програму', 'Хрестики-нулики\nАвтори: Деменко Ярослав та 11-А клас')
+ 
+main_menu = Menu(root)
+game_menu = Menu(main_menu, tearoff=0)
+game_menu.add_command(label='Правила', command=show_rules)
+game_menu.add_command(label='Про програму', command=show_about)
+game_menu.add_separator()
+game_menu.add_command(label='Вихід', command=root.quit)
+main_menu.add_cascade(label='Гра', menu=game_menu)
+root.config(menu=main_menu)
+
 root.mainloop()
