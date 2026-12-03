@@ -109,7 +109,10 @@ def reset_game():
             button['text'] = ''
             button['state'] = NORMAL
 
-button_new_game = Button(root, text='Нова гра', command=reset_game)
+button_new_game = Button(root, text='Нова гра', command=reset_game,
+                         width=14,
+                         height=1,
+                         font=('Arial', 14))
 button_new_game.grid(row=3, column=1, pady=10)
 
     
