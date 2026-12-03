@@ -28,7 +28,6 @@ def on_button_click(event):
     button = event.widget
     if button['state'] == 'disabled' or is_game_over:
         return
-    
     if is_crosses_turn:
         button.configure(text='x')
         row_index = button.row_index
@@ -43,7 +42,7 @@ def on_button_click(event):
     button['state'] = 'disabled'
     check_points()
     check_for_draw()
-    
+
 def check_for_draw():
     global is_game_over, draws
     if is_game_over:
@@ -67,14 +66,14 @@ def check_points():
         points[1][0], points[1][1], points[1][2]) #2р
     check_points_for_win(
         points[2][0], points[2][1], points[2][2]) #3р
-   
+
     check_points_for_win(
         points[0][0], points[1][0], points[2][0])
     check_points_for_win(
         points[0][1], points[1][1], points[2][1])
     check_points_for_win(
         points[0][2], points[1][2], points[2][2])
-    
+
     check_points_for_win(
         points[0][0], points[1][1], points[2][2])
     check_points_for_win(
@@ -115,6 +114,5 @@ for row_index in range(3):
         button.column_index = column_index
         row.append(button)
     buttons.append(row)
-
 
 root.mainloop()
