@@ -67,16 +67,19 @@ def check_points():
         points[1][0], points[1][1], points[1][2]) #2р
     check_points_for_win(
         points[2][0], points[2][1], points[2][2]) #3р
+   
     check_points_for_win(
         points[0][0], points[1][0], points[2][0])
     check_points_for_win(
         points[0][1], points[1][1], points[2][1])
     check_points_for_win(
         points[0][2], points[1][2], points[2][2])
+    
     check_points_for_win(
         points[0][0], points[1][1], points[2][2])
     check_points_for_win(
         points[0][2], points[1][1], points[2][0])
+
 def check_points_for_win(p1, p2, p3):
     global is_game_over, x_wins, o_wins
     if is_game_over:
@@ -88,21 +91,19 @@ def check_points_for_win(p1, p2, p3):
         update_score_label()
         messagebox.showinfo(
             'Перемога!',
-            'Хрестики перемогли!'
-        )
+            'Хрестики перемогли!')
     if sum == -3:
         o_wins += 1
         is_game_over = True
         update_score_label()
         messagebox.showinfo(
             'Перемога!',
-            'Нулики перемогли!'
-        )
+            'Нулики перемогли!')
 points = [
     [0, 0, 0],
     [0, 0, 0],
     [0, 0, 0]
-]
+    ]
 buttons = []
 for row_index in range(3):
     row = []
