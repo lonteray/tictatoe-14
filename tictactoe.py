@@ -119,8 +119,33 @@ for row_index in range(3):
         button.column_index = column_index
         row.append(button)
     buttons.append(row)
+
+def reset_game():
+    global points, is_crosses_turn, is_game_over
+
+    is_crosses_turn = True
+    is_game_over = False
+
+    points = [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+    ]
+
+    for row in buttons:
+        for button in row:
+            button['text'] = ''
+            button['state'] = NORMAL
+
+    
 turn_label = Label(root, font=('Arial', 14), bg='#fac166')
 turn_label.grid(row=3, columnspan=3, pady=10)
+
+button_new_game = Button(root, text='Нова гра', command=reset_game,
+                         width=14,
+                         height=1,
+                         font=('Arial', 14))
+button_new_game.grid(row=4, column=1, pady=10)
 
 update_turn_label()
 
