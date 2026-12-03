@@ -21,8 +21,8 @@ root.geometry(f'{window_width}x{window_height}+{x}+{y}')
 root.resizable(False, False)
 def on_closing():
     answer = messagebox.askyesno(
-        'вихід',
-        'ви справді хочете вийти?'
+        'Вихід',
+        'Ви справді хочете вийти?'
     )
     if answer:
         root.destroy()
