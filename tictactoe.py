@@ -7,6 +7,9 @@ root.title('Хрестики-нулики')
 root.configure(bg='#fac166')
 is_crosses_turn = True # перший хід хрестиків
 is_game_over = False
+
+def update_turn_label():
+    turn_label.configure(text=f"Зараз ходить: {'X' if is_crosses_turn else 'O'}")
 #messagebox.showinfo('Діалогове вікно', 'Привіт!')
 x_wins = 0
 o_wins = 0
@@ -23,6 +26,27 @@ def update_score_label():
         text=f"X: {x_wins} | O: {o_wins} | Нічиї: {draws}"
     )
 
+#window
+window_width = 400
+window_height = 500
+screen_width = root.winfo_screenwidth()
+screen_height = root.winfo_screenheight()
+x = (screen_width - window_width) // 2
+y = (screen_height - window_height) // 2
+root.geometry(f'{window_width}x{window_height}+{x}+{y}') 
+
+root.resizable(False, False)
+def on_closing():
+    answer = messagebox.askyesno(
+        'Вихід',
+        'Ви справді хочете вийти?'
+    )
+    if answer:
+        root.destroy()
+
+root.protocol('WM_DELETE_WINDOW', on_closing)
+
+
 def on_button_click(event):
     global is_crosses_turn
     button = event.widget
@@ -38,7 +62,11 @@ def on_button_click(event):
         row_index = button.row_index
         column_index = button.column_index
         points[row_index][column_index] = -1
+   
     is_crosses_turn = not is_crosses_turn
+
+    update_turn_label()
+  
     button['state'] = 'disabled'
     check_points()
     check_for_draw()
@@ -114,5 +142,34 @@ for row_index in range(3):
         button.column_index = column_index
         row.append(button)
     buttons.append(row)
+
+def reset_game():
+    global points, is_crosses_turn, is_game_over
+
+    is_crosses_turn = True
+    is_game_over = False
+
+    points = [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+    ]
+
+    for row in buttons:
+        for button in row:
+            button['text'] = ''
+            button['state'] = NORMAL
+
+    
+turn_label = Label(root, font=('Arial', 14), bg='#fac166')
+turn_label.grid(row=3, columnspan=3, pady=10)
+
+button_new_game = Button(root, text='Нова гра', command=reset_game,
+                         width=14,
+                         height=1,
+                         font=('Arial', 14))
+button_new_game.grid(row=4, column=1, pady=10)
+
+update_turn_label()
 
 root.mainloop()
