@@ -1,30 +1,37 @@
 from tkinter import *
 from tkinter import messagebox
+import random
 
 root = Tk()
 root.geometry('400x500')
 root.title('Хрестики-нулики')
 root.configure(bg='#fac166')
-is_crosses_turn = True # перший хід хрестиків
+is_crosses_turn = random.choice([True, False])
 is_game_over = False
-#messagebox.showinfo('Діалогове вікно', 'Привіт!')
+
 
 def on_button_click(event):
     global is_crosses_turn
     button = event.widget
     if button['state'] == 'disabled' or is_game_over:
         return
-    if is_crosses_turn:
+    row_index = button.row_index
+    column_index = button.column_index
+
+    if is_crosses_turn: 
         button.configure(text='x')
-        row_index = button.row_index
+        row_index = button.row_index  
         column_index = button.column_index
         points[row_index][column_index] = 1
+        is_crosses_turn = False   
     else:
         button.configure(text='o')
-        row_index = button.row_index
+        row_index = button.row_index  
         column_index = button.column_index
         points[row_index][column_index] = -1
-    is_crosses_turn = not is_crosses_turn
+        row_index = button.row_index  
+        is_crosses_turn = True 
+
     button['state'] = 'disabled'
     check_points()
     check_for_draw()
@@ -92,5 +99,8 @@ for row_index in range(3):
         row.append(button)
     buttons.append(row)
     
-
+if is_crosses_turn: 
+           messagebox.showinfo('Жеребкування','Першими ходять хрестики!')
+else:
+         messagebox.showinfo('Жеребкування','Першими ходять нулики!')
 root.mainloop()
