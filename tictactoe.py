@@ -1,6 +1,6 @@
 from tkinter import *
 from tkinter import messagebox
-
+import winsound
 root = Tk()
 root.geometry('400x500')
 root.title('Хрестики-нулики')
@@ -8,7 +8,19 @@ root.configure(bg='#fac166')
 is_crosses_turn = True # перший хід хрестиків
 is_game_over = False
 #messagebox.showinfo('Діалогове вікно', 'Привіт!')
-
+def play_sound(kind):
+    if kind == 'move':
+        winsound.Beep(600, 80)
+    elif kind == 'win':
+        winsound.Beep(500, 150)
+        winsound.Beep(700, 150)
+        winsound.Beep(900, 300)
+    elif kind == 'draw' :
+        winsound.Beep(450, 200)
+        winsound.Beep(400, 300)
+play_sound('win')
+play_sound('move')
+play_sound('draw')
 def on_button_click(event):
     global is_crosses_turn
     button = event.widget
@@ -26,6 +38,7 @@ def on_button_click(event):
         points[row_index][column_index] = -1
     is_crosses_turn = not is_crosses_turn
     button['state'] = 'disabled'
+    play_sound('move')
     check_points()
     check_for_draw()
 
@@ -41,6 +54,7 @@ def check_for_draw():
                 break
     if is_draw:
         is_game_over = True
+        play_sound('draw')
         messagebox.showinfo('Гру скінчено', 'Нічия')
 
 def check_points():
@@ -68,10 +82,12 @@ def check_points_for_win(p1, p2, p3):
     sum = p1 + p2 + p3
     if sum == 3:
         is_game_over = True
+        play_sound('win')
         messagebox.showinfo('Перемога!',
                             'Хрестики перемогли!')
     if sum == -3:
         is_game_over = True
+        play_sound('win')
         messagebox.showinfo('Перемога!',
                             'Нулики перемогли!')
 
