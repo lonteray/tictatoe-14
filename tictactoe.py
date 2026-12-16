@@ -11,6 +11,20 @@ is_game_over = False
 def update_turn_label():
     turn_label.configure(text=f"Зараз ходить: {'X' if is_crosses_turn else 'O'}")
 #messagebox.showinfo('Діалогове вікно', 'Привіт!')
+x_wins = 0
+o_wins = 0
+draws = 0
+score_label = Label(
+    root,
+    text="X: 0 | O: 0 | Нічиї: 0",
+    font=("Arial", 14)
+)
+score_label.grid(row=5, column=0, columnspan=3)
+
+def update_score_label():
+    score_label.config(
+        text=f"X: {x_wins} | O: {o_wins} | Нічиї: {draws}"
+    )
 
 #window
 window_width = 400
@@ -58,7 +72,7 @@ def on_button_click(event):
     check_for_draw()
 
 def check_for_draw():
-    global is_game_over
+    global is_game_over, draws
     if is_game_over:
         return
     is_draw = True
@@ -68,7 +82,9 @@ def check_for_draw():
                 is_draw = False
                 break
     if is_draw:
+        draws += 1
         is_game_over = True
+        update_score_label()
         messagebox.showinfo('Гру скінчено', 'Нічия')
 
 def check_points():
@@ -92,17 +108,24 @@ def check_points():
         points[0][2], points[1][1], points[2][0])
 
 def check_points_for_win(p1, p2, p3):
-    global is_game_over
+    global is_game_over, x_wins, o_wins
+    if is_game_over:
+        return
     sum = p1 + p2 + p3
     if sum == 3:
+        x_wins += 1
         is_game_over = True
-        messagebox.showinfo('Перемога!',
-                            'Хрестики перемогли!')
+        update_score_label()
+        messagebox.showinfo(
+            'Перемога!',
+            'Хрестики перемогли!')
     if sum == -3:
+        o_wins += 1
         is_game_over = True
-        messagebox.showinfo('Перемога!',
-                            'Нулики перемогли!')
-
+        update_score_label()
+        messagebox.showinfo(
+            'Перемога!',
+            'Нулики перемогли!')
 points = [
     [0, 0, 0],
     [0, 0, 0],
