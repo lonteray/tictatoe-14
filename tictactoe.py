@@ -71,11 +71,11 @@ def check_points_for_win(pos1, pos2, pos3):
         is_game_over = True
 
         buttons[pos1[0]][pos1[1]].configure(
-            bg='green', state='normal')
+            bg='#CCFFCC')
         buttons[pos2[0]][pos2[1]].configure(
-            bg='green', state='normal')
+            bg='#CCFFCC')
         buttons[pos3[0]][pos3[1]].configure(
-            bg='green', state='normal')
+            bg='#CCFFCC')
 
         if sum == 3:
             messagebox.showinfo('Перемога!', 'Хрестики перемогли!')
