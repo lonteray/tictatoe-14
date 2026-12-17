@@ -162,6 +162,7 @@ def reset_game():
         for button in row:
             button['text'] = ''
             button['state'] = NORMAL
+            button.configure(bg='white')
 
     
 turn_label = Label(root, font=('Arial', 14), bg='#fac166')
