@@ -1,6 +1,6 @@
 from tkinter import *
 from tkinter import messagebox
-
+import winsound
 root = Tk()
 root.geometry('400x500')
 root.title('Хрестики-нулики')
@@ -11,6 +11,16 @@ is_game_over = False
 def update_turn_label():
     turn_label.configure(text=f"Зараз ходить: {'X' if is_crosses_turn else 'O'}")
 #messagebox.showinfo('Діалогове вікно', 'Привіт!')
+def play_sound(kind):
+    if kind == 'move':
+        winsound.Beep(600, 80)
+    elif kind == 'win':
+        winsound.Beep(500, 150)
+        winsound.Beep(700, 150)
+        winsound.Beep(900, 300)
+    elif kind == 'draw' :
+        winsound.Beep(450, 200)
+        winsound.Beep(400, 300)
 x_wins = 0
 o_wins = 0
 draws = 0
@@ -68,6 +78,7 @@ def on_button_click(event):
     update_turn_label()
   
     button['state'] = 'disabled'
+    play_sound('move')
     check_points()
     check_for_draw()
 
@@ -84,6 +95,7 @@ def check_for_draw():
     if is_draw:
         draws += 1
         is_game_over = True
+        play_sound('draw')
         update_score_label()
         messagebox.showinfo('Гру скінчено', 'Нічия')
 
@@ -113,6 +125,7 @@ def check_points_for_win(pos1, pos2, pos3):
 
     if sum == 3 or sum == -3:
         is_game_over = True
+        play_sound('win')
         buttons[pos1[0]][pos1[1]].configure(
             bg='#CCFFCC')
         buttons[pos2[0]][pos2[1]].configure(
