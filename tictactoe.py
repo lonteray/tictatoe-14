@@ -57,11 +57,19 @@ def on_closing():
 root.protocol('WM_DELETE_WINDOW', on_closing)
 
 
-def on_button_click(event):
+key_to_coords= {
+    '7': (0, 0), '8': (0,1), '9': (0, 2),
+    '4': (1, 0), '5': (1,1), '6': (1, 2),
+    '1': (2, 0), '2': (2,1), '3': (2, 2),
+}
+
+def make_move(row_index, column_index):
     global is_crosses_turn
-    button = event.widget
+    button = buttons[row_index][column_index]
+
     if button['state'] == 'disabled' or is_game_over:
         return
+    
     if is_crosses_turn:
         button.configure(text='x')
         row_index = button.row_index
@@ -81,6 +89,20 @@ def on_button_click(event):
     play_sound('move')
     check_points()
     check_for_draw()
+
+def on_button_click(event):
+    button = event.widget
+    make_move(button.row_index, button.column_index)
+
+def on_key_press(event):
+    key = event.keysym
+    if key.startswith('KP_'):
+        key = key.replace('KP_','')
+
+    if key in key_to_coords:
+        row_index, column_index = key_to_coords[key]
+        make_move(row_index, column_index)
+
 
 def check_for_draw():
     global is_game_over, draws
@@ -178,6 +200,7 @@ def reset_game():
             button.configure(bg='white')
 
     
+root.bind('<Key>', on_key_press)
 turn_label = Label(root, font=('Arial', 14), bg='#fac166')
 turn_label.grid(row=3, columnspan=3, pady=10)
 
