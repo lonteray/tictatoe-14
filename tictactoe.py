@@ -18,9 +18,6 @@ def play_sound(kind):
     elif kind == 'draw' :
         winsound.Beep(450, 200)
         winsound.Beep(400, 300)
-play_sound('win')
-play_sound('move')
-play_sound('draw')
 def on_button_click(event):
     global is_crosses_turn
     button = event.widget
